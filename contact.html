@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DevPro - Contact</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div id="navbar"></div>
+
+  <div class="page-header">
+    <h1>Contact Us</h1>
+    <p>We'd love to hear from you. Get in touch!</p>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid-2" style="gap:3rem;align-items:start;">
+        <!-- CONTACT FORM -->
+        <div>
+          <h2 style="font-size:1.6rem;font-weight:800;margin-bottom:0.5rem;">Send Us a Message</h2>
+          <p style="color:var(--text-light);margin-bottom:2rem;">Fill out the form and we'll get back to you within 24 hours.</p>
+
+          <div id="formAlert" class="alert"></div>
+
+          <form id="contactForm" novalidate>
+            <div class="form-group">
+              <label for="name">Full Name *</label>
+              <input type="text" id="name" class="form-control" placeholder="John Doe">
+              <div class="error-msg" id="nameError">Please enter your full name</div>
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address *</label>
+              <input type="email" id="email" class="form-control" placeholder="john@example.com">
+              <div class="error-msg" id="emailError">Please enter a valid email address</div>
+            </div>
+            <div class="form-group">
+              <label for="subject">Subject *</label>
+              <input type="text" id="subject" class="form-control" placeholder="Project Inquiry">
+              <div class="error-msg" id="subjectError">Please enter a subject</div>
+            </div>
+            <div class="form-group">
+              <label for="message">Message *</label>
+              <textarea id="message" class="form-control" placeholder="Tell us about your project..."></textarea>
+              <div class="error-msg" id="messageError">Please enter your message (at least 20 characters)</div>
+            </div>
+            <button type="submit" class="btn btn-primary" id="submitBtn" style="width:100%">
+              Send Message
+            </button>
+          </form>
+        </div>
+
+        <!-- CONTACT INFO -->
+        <div>
+          <h2 style="font-size:1.6rem;font-weight:800;margin-bottom:0.5rem;">Get In Touch</h2>
+          <p style="color:var(--text-light);margin-bottom:2rem;">You can also reach us directly through these channels.</p>
+          <div style="display:flex;flex-direction:column;gap:1.5rem;">
+            <div class="card" style="padding:1.25rem;display:flex;gap:1rem;align-items:center;">
+              <div style="width:48px;height:48px;background:#dbeafe;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;">📧</div>
+              <div>
+                <div style="font-weight:700;margin-bottom:0.25rem;">Email Us</div>
+                <div style="color:var(--text-light);font-size:0.9rem;">hello@devpro.com</div>
+              </div>
+            </div>
+            <div class="card" style="padding:1.25rem;display:flex;gap:1rem;align-items:center;">
+              <div style="width:48px;height:48px;background:#dcfce7;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;">📞</div>
+              <div>
+                <div style="font-weight:700;margin-bottom:0.25rem;">Call Us</div>
+                <div style="color:var(--text-light);font-size:0.9rem;">+1 (555) 000-0000</div>
+              </div>
+            </div>
+            <div class="card" style="padding:1.25rem;display:flex;gap:1rem;align-items:center;">
+              <div style="width:48px;height:48px;background:#fef3c7;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;">📍</div>
+              <div>
+                <div style="font-weight:700;margin-bottom:0.25rem;">Location</div>
+                <div style="color:var(--text-light);font-size:0.9rem;">Bangalore, Karnataka, India</div>
+              </div>
+            </div>
+            <div class="card" style="padding:1.25rem;display:flex;gap:1rem;align-items:center;">
+              <div style="width:48px;height:48px;background:#ede9fe;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;">⏰</div>
+              <div>
+                <div style="font-weight:700;margin-bottom:0.25rem;">Working Hours</div>
+                <div style="color:var(--text-light);font-size:0.9rem;">Mon–Fri: 9 AM – 6 PM IST</div>
+              </div>
+            </div>
+          </div>
+          <div class="card" style="margin-top:1.5rem;background:linear-gradient(135deg,#2563eb,#4f46e5);color:white;border:none;">
+            <h3 style="margin-bottom:0.5rem;">🚀 Start Your Project Today</h3>
+            <p style="opacity:0.9;font-size:0.9rem">Send us a message and get a free project consultation within 24 hours. No commitment required.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="footer"></div>
+  <script src="/js/main.js"></script>
+  <script>
+    document.getElementById('contactForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      let valid = true;
+
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const subject = document.getElementById('subject').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      clearError('name'); clearError('email'); clearError('subject'); clearError('message');
+
+      if (name.length < 2) { showError('name', 'Please enter your full name'); valid = false; }
+      if (!validateEmail(email)) { showError('email', 'Please enter a valid email address'); valid = false; }
+      if (subject.length < 3) { showError('subject', 'Please enter a subject'); valid = false; }
+      if (message.length < 20) { showError('message', 'Message must be at least 20 characters'); valid = false; }
+
+      if (!valid) return;
+
+      const btn = document.getElementById('submitBtn');
+      btn.textContent = 'Sending...';
+      btn.disabled = true;
+
+      try {
+        const res = await fetch('/api/contact', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({ name, email, subject, message })
+        });
+        const data = await res.json();
+        if (data.success) {
+          showAlert('formAlert', 'success', '✅ ' + data.message);
+          document.getElementById('contactForm').reset();
+        } else {
+          showAlert('formAlert', 'error', '❌ ' + data.message);
+        }
+      } catch {
+        showAlert('formAlert', 'error', '❌ Something went wrong. Please try again.');
+      }
+
+      btn.textContent = 'Send Message';
+      btn.disabled = false;
+    });
+  </script>
+</body>
+</html>

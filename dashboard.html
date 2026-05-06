@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DevPro - Dashboard</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div id="navbar"></div>
+
+  <div style="padding:2rem;max-width:1100px;margin:0 auto;" id="dashWrap" class="hidden">
+    <div class="dash-header">
+      <div>
+        <h1 id="dashTitle" style="font-size:1.8rem;font-weight:800;">Welcome back! 👋</h1>
+        <p style="color:var(--text-light)" id="dashSub">Here's your account overview.</p>
+      </div>
+      <button onclick="logout()" class="btn btn-outline">Logout</button>
+    </div>
+
+    <div class="dash-cards">
+      <div class="dash-card">
+        <h4>Account Status</h4>
+        <div class="value" style="font-size:1.2rem;color:var(--success)">✅ Active</div>
+      </div>
+      <div class="dash-card accent">
+        <h4>Member Since</h4>
+        <div class="value" id="memberSince" style="font-size:1rem;">—</div>
+      </div>
+      <div class="dash-card success">
+        <h4>Your Role</h4>
+        <div class="value" id="userRole" style="font-size:1.2rem;">—</div>
+      </div>
+    </div>
+
+    <!-- QUICK ACTIONS -->
+    <div class="table-wrap" style="margin-bottom:2rem;">
+      <div class="table-head"><h3>Quick Actions</h3></div>
+      <div style="padding:1.5rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem;">
+        <a href="/contact" class="card" style="text-align:center;padding:1.25rem;text-decoration:none;">
+          <div style="font-size:2rem;margin-bottom:0.5rem;">📨</div>
+          <div style="font-weight:600;font-size:0.9rem;">Send Message</div>
+        </a>
+        <a href="/services" class="card" style="text-align:center;padding:1.25rem;text-decoration:none;">
+          <div style="font-size:2rem;margin-bottom:0.5rem;">🛠</div>
+          <div style="font-weight:600;font-size:0.9rem;">View Services</div>
+        </a>
+        <a href="/blog" class="card" style="text-align:center;padding:1.25rem;text-decoration:none;">
+          <div style="font-size:2rem;margin-bottom:0.5rem;">📝</div>
+          <div style="font-weight:600;font-size:0.9rem;">Read Blog</div>
+        </a>
+        <a href="/about" class="card" style="text-align:center;padding:1.25rem;text-decoration:none;">
+          <div style="font-size:2rem;margin-bottom:0.5rem;">👥</div>
+          <div style="font-weight:600;font-size:0.9rem;">About Us</div>
+        </a>
+      </div>
+    </div>
+
+    <!-- ACCOUNT INFO -->
+    <div class="table-wrap">
+      <div class="table-head"><h3>Account Information</h3></div>
+      <div style="padding:1.5rem;">
+        <div style="display:grid;gap:1rem;">
+          <div style="display:flex;align-items:center;gap:1rem;padding:1rem;background:var(--bg);border-radius:8px;">
+            <div style="width:40px;height:40px;background:#dbeafe;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;">👤</div>
+            <div>
+              <div style="font-size:0.8rem;color:var(--text-light)">Full Name</div>
+              <div id="infoName" style="font-weight:600;">—</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:1rem;padding:1rem;background:var(--bg);border-radius:8px;">
+            <div style="width:40px;height:40px;background:#dcfce7;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;">📧</div>
+            <div>
+              <div style="font-size:0.8rem;color:var(--text-light)">Email Address</div>
+              <div id="infoEmail" style="font-weight:600;">—</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:1rem;padding:1rem;background:var(--bg);border-radius:8px;">
+            <div style="width:40px;height:40px;background:#fef3c7;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;">🛡</div>
+            <div>
+              <div style="font-size:0.8rem;color:var(--text-light)">Role</div>
+              <div id="infoRole" style="font-weight:600;">—</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="footer"></div>
+  <script src="/js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      const res = await fetch('/api/session');
+      const data = await res.json();
+      if (!data.user) { window.location.href = '/login'; return; }
+
+      const u = data.user;
+      document.getElementById('dashWrap').classList.remove('hidden');
+      document.getElementById('dashTitle').textContent = `Welcome back, ${u.name.split(' ')[0]}! 👋`;
+      document.getElementById('userRole').textContent = u.role.charAt(0).toUpperCase() + u.role.slice(1);
+      document.getElementById('infoName').textContent = u.name;
+      document.getElementById('infoEmail').textContent = u.email;
+      document.getElementById('infoRole').textContent = u.role.charAt(0).toUpperCase() + u.role.slice(1);
+      document.getElementById('memberSince').textContent = new Date().toLocaleDateString('en-IN', { year:'numeric', month:'short' });
+    });
+  </script>
+  <style>.hidden { display: none; }</style>
+</body>
+</html>

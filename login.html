@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DevPro - Login</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="auth-page">
+    <div class="auth-card">
+      <div style="text-align:center;margin-bottom:1.5rem;">
+        <a href="/" style="font-size:1.8rem;font-weight:800;color:var(--primary)">Dev<span style="color:var(--accent)">Pro</span></a>
+      </div>
+      <h2>Welcome back</h2>
+      <p>Sign in to access your dashboard</p>
+
+      <div id="loginAlert" class="alert"></div>
+
+      <form id="loginForm" novalidate>
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" class="form-control" placeholder="you@example.com">
+          <div class="error-msg" id="emailError">Please enter a valid email</div>
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" class="form-control" placeholder="••••••••">
+          <div class="error-msg" id="passwordError">Please enter your password</div>
+        </div>
+        <button type="submit" class="btn btn-primary" id="loginBtn" style="width:100%;margin-top:0.5rem;">Sign In</button>
+      </form>
+
+      <div style="background:#f8fafc;border:1px solid var(--border);border-radius:8px;padding:1rem;margin-top:1rem;font-size:0.82rem;color:var(--text-light);">
+        <strong>Demo Credentials:</strong><br>
+        Admin: admin@demo.com / admin123<br>
+        Register for a user account below ↓
+      </div>
+
+      <div class="auth-link">Don't have an account? <a href="/register">Register here</a></div>
+      <div style="text-align:center;margin-top:0.75rem;"><a href="/" style="font-size:0.85rem;color:var(--text-light)">← Back to Home</a></div>
+    </div>
+  </div>
+
+  <script src="/js/main.js"></script>
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      clearError('email'); clearError('password');
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      let valid = true;
+      if (!validateEmail(email)) { showError('email', 'Please enter a valid email'); valid = false; }
+      if (!password) { showError('password', 'Please enter your password'); valid = false; }
+      if (!valid) return;
+
+      const btn = document.getElementById('loginBtn');
+      btn.textContent = 'Signing in...'; btn.disabled = true;
+
+      try {
+        const res = await fetch('/api/login', {
+          method: 'POST',
+          headers: {'Content-Type':'application/json'},
+          body: JSON.stringify({ email, password })
+        });
+        const data = await res.json();
+        if (data.success) {
+          showAlert('loginAlert', 'success', '✅ Login successful! Redirecting...');
+          setTimeout(() => {
+            window.location.href = data.role === 'admin' ? '/admin' : '/dashboard';
+          }, 1000);
+        } else {
+          showAlert('loginAlert', 'error', '❌ ' + data.message);
+        }
+      } catch {
+        showAlert('loginAlert', 'error', '❌ Something went wrong. Try again.');
+      }
+      btn.textContent = 'Sign In'; btn.disabled = false;
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DevPro - Admin Panel</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div id="navbar"></div>
+
+  <div style="padding:2rem;max-width:1200px;margin:0 auto;">
+    <div class="dash-header">
+      <div>
+        <h1 style="font-size:1.8rem;font-weight:800;">🛡 Admin Panel</h1>
+        <p style="color:var(--text-light)">Manage contacts and users</p>
+      </div>
+      <div style="display:flex;gap:0.75rem;">
+        <button onclick="showTab('contacts')" class="btn btn-primary" id="tabContacts">📨 Contacts</button>
+        <button onclick="showTab('users')" class="btn btn-outline" id="tabUsers">👥 Users</button>
+        <button onclick="logout()" class="btn btn-outline">Logout</button>
+      </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="dash-cards" id="adminStats">
+      <div class="dash-card"><h4>Total Contacts</h4><div class="value" id="totalContacts">—</div></div>
+      <div class="dash-card accent"><h4>Total Users</h4><div class="value" id="totalUsers">—</div></div>
+      <div class="dash-card success"><h4>Your Role</h4><div class="value" style="font-size:1.2rem">Admin</div></div>
+    </div>
+
+    <!-- CONTACTS TABLE -->
+    <div id="contactsSection">
+      <div class="table-wrap">
+        <div class="table-head">
+          <h3>Contact Submissions</h3>
+          <button onclick="loadContacts()" class="btn btn-outline btn-sm">🔄 Refresh</button>
+        </div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th><th>Name</th><th>Email</th><th>Subject</th><th>Message</th><th>Date</th><th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="contactsBody">
+              <tr><td colspan="7" style="text-align:center;color:var(--text-light);padding:2rem;">Loading...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- USERS TABLE -->
+    <div id="usersSection" style="display:none;">
+      <div class="table-wrap">
+        <div class="table-head">
+          <h3>Registered Users</h3>
+          <button onclick="loadUsers()" class="btn btn-outline btn-sm">🔄 Refresh</button>
+        </div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th><th>Name</th><th>Email</th><th>Role</th><th>Registered</th><th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="usersBody">
+              <tr><td colspan="6" style="text-align:center;color:var(--text-light);padding:2rem;">Loading...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MESSAGE MODAL -->
+  <div class="modal-overlay" id="msgModal">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('msgModal')">✕</button>
+      <h3>📩 Full Message</h3>
+      <div id="msgContent" style="margin-top:1rem;color:var(--text-light);line-height:1.8;"></div>
+    </div>
+  </div>
+
+  <div id="footer"></div>
+  <script src="/js/main.js"></script>
+  <script>
+    // Auth check
+    document.addEventListener('DOMContentLoaded', async () => {
+      const res = await fetch('/api/session');
+      const data = await res.json();
+      if (!data.user || data.user.role !== 'admin') {
+        window.location.href = '/login';
+        return;
+      }
+      loadContacts();
+      loadUsers();
+    });
+
+    function showTab(tab) {
+      document.getElementById('contactsSection').style.display = tab === 'contacts' ? 'block' : 'none';
+      document.getElementById('usersSection').style.display = tab === 'users' ? 'block' : 'none';
+      document.getElementById('tabContacts').className = tab === 'contacts' ? 'btn btn-primary' : 'btn btn-outline';
+      document.getElementById('tabUsers').className = tab === 'users' ? 'btn btn-primary' : 'btn btn-outline';
+    }
+
+    async function loadContacts() {
+      const res = await fetch('/api/admin/contacts');
+      const data = await res.json();
+      document.getElementById('totalContacts').textContent = data.contacts?.length || 0;
+      const tbody = document.getElementById('contactsBody');
+      if (!data.contacts || data.contacts.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--text-light);padding:2rem;">No contact submissions yet.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = data.contacts.map(c => `
+        <tr>
+          <td>#${c.id}</td>
+          <td>${escHtml(c.name)}</td>
+          <td style="font-size:0.82rem">${escHtml(c.email)}</td>
+          <td>${escHtml(c.subject)}</td>
+          <td style="max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
+            <button onclick='viewMsg(${JSON.stringify(c.message)})' class="btn btn-outline btn-sm">View</button>
+          </td>
+          <td style="font-size:0.82rem">${new Date(c.created_at).toLocaleDateString('en-IN')}</td>
+          <td><button onclick="deleteContact(${c.id})" class="btn btn-danger btn-sm">Delete</button></td>
+        </tr>
+      `).join('');
+    }
+
+    async function loadUsers() {
+      const res = await fetch('/api/admin/users');
+      const data = await res.json();
+      document.getElementById('totalUsers').textContent = data.users?.length || 0;
+      const tbody = document.getElementById('usersBody');
+      if (!data.users || data.users.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:2rem;">No users found.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = data.users.map(u => `
+        <tr>
+          <td>#${u.id}</td>
+          <td>${escHtml(u.name)}</td>
+          <td style="font-size:0.82rem">${escHtml(u.email)}</td>
+          <td><span class="tag" style="margin:0;${u.role==='admin'?'background:#fee2e2;color:#991b1b':''}">${u.role}</span></td>
+          <td style="font-size:0.82rem">${new Date(u.created_at).toLocaleDateString('en-IN')}</td>
+          <td>${u.role !== 'admin' ? `<button onclick="deleteUser(${u.id})" class="btn btn-danger btn-sm">Delete</button>` : '<span style="color:var(--text-light);font-size:0.8rem">Protected</span>'}</td>
+        </tr>
+      `).join('');
+    }
+
+    async function deleteContact(id) {
+      if (!confirm('Delete this contact message?')) return;
+      await fetch(`/api/admin/contacts/${id}`, { method: 'DELETE' });
+      loadContacts();
+    }
+
+    async function deleteUser(id) {
+      if (!confirm('Delete this user permanently?')) return;
+      const res = await fetch(`/api/admin/users/${id}`, { method: 'DELETE' });
+      const data = await res.json();
+      if (!data.success) alert(data.message);
+      loadUsers();
+    }
+
+    function viewMsg(msg) {
+      document.getElementById('msgContent').textContent = msg;
+      openModal('msgModal');
+    }
+
+    function escHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+  </script>
+</body>
+</html>

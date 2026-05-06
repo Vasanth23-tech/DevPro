@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DevPro - Blog</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div id="navbar"></div>
+
+  <div class="page-header">
+    <h1>Blog & Projects</h1>
+    <p>Insights, tutorials, and project showcases</p>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div class="tag">Latest Posts</div>
+        <h2>From Our Blog</h2>
+        <p>Tips, tutorials, and industry insights from our team.</p>
+      </div>
+      <div class="grid-3">
+        <div class="blog-card">
+          <div class="blog-img">🌐</div>
+          <div class="blog-body">
+            <div class="blog-meta">📅 January 15, 2025 · 5 min read</div>
+            <h3>Building Responsive Layouts with CSS Grid</h3>
+            <p>A deep dive into CSS Grid and how to create complex, responsive layouts without relying on frameworks.</p>
+            <button onclick="openModal('blogModal1')" class="btn btn-outline btn-sm" style="margin-top:1rem">Read More</button>
+          </div>
+        </div>
+        <div class="blog-card">
+          <div class="blog-img" style="background:linear-gradient(135deg,#7c3aed,#c026d3)">⚡</div>
+          <div class="blog-body">
+            <div class="blog-meta">📅 February 3, 2025 · 7 min read</div>
+            <h3>Node.js Best Practices for Production Apps</h3>
+            <p>Essential patterns and practices for building reliable, scalable Node.js applications in production.</p>
+            <button onclick="openModal('blogModal2')" class="btn btn-outline btn-sm" style="margin-top:1rem">Read More</button>
+          </div>
+        </div>
+        <div class="blog-card">
+          <div class="blog-img" style="background:linear-gradient(135deg,#0f766e,#0d9488)">🗄️</div>
+          <div class="blog-body">
+            <div class="blog-meta">📅 February 20, 2025 · 6 min read</div>
+            <h3>SQLite vs MySQL: Choosing the Right DB</h3>
+            <p>A practical comparison of SQLite and MySQL to help you choose the right database for your project.</p>
+            <button onclick="openModal('blogModal3')" class="btn btn-outline btn-sm" style="margin-top:1rem">Read More</button>
+          </div>
+        </div>
+        <div class="blog-card">
+          <div class="blog-img" style="background:linear-gradient(135deg,#b45309,#d97706)">🔒</div>
+          <div class="blog-body">
+            <div class="blog-meta">📅 March 5, 2025 · 8 min read</div>
+            <h3>Web Security: Protecting Your Application</h3>
+            <p>Essential security measures every web developer should implement in their applications.</p>
+            <button onclick="openModal('blogModal4')" class="btn btn-outline btn-sm" style="margin-top:1rem">Read More</button>
+          </div>
+        </div>
+        <div class="blog-card">
+          <div class="blog-img" style="background:linear-gradient(135deg,#0369a1,#0284c7)">🚀</div>
+          <div class="blog-body">
+            <div class="blog-meta">📅 March 15, 2025 · 4 min read</div>
+            <h3>Deploying Node.js Apps for Free</h3>
+            <p>Step-by-step guide to deploying your Node.js app on Railway, Render, or other free platforms.</p>
+            <button onclick="openModal('blogModal5')" class="btn btn-outline btn-sm" style="margin-top:1rem">Read More</button>
+          </div>
+        </div>
+        <div class="blog-card">
+          <div class="blog-img" style="background:linear-gradient(135deg,#9d174d,#db2777)">📱</div>
+          <div class="blog-body">
+            <div class="blog-meta">📅 April 1, 2025 · 5 min read</div>
+            <h3>Mobile-First Design Principles</h3>
+            <p>Why mobile-first matters and how to implement it effectively in your next web project.</p>
+            <button onclick="openModal('blogModal6')" class="btn btn-outline btn-sm" style="margin-top:1rem">Read More</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS SECTION -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <div class="tag">Portfolio</div>
+        <h2>Featured Projects</h2>
+        <p>A selection of our recent work across different industries.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card" style="border-top:4px solid var(--primary)">
+          <h3>🏪 E-Commerce Platform</h3>
+          <p style="margin:0.75rem 0;color:var(--text-light)">A full-featured online store with product management, cart, Stripe payments, and admin dashboard built with Node.js and MySQL.</p>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:1rem">
+            <span class="tag" style="margin:0">Node.js</span>
+            <span class="tag" style="margin:0">MySQL</span>
+            <span class="tag" style="margin:0">Stripe</span>
+          </div>
+        </div>
+        <div class="card" style="border-top:4px solid #7c3aed">
+          <h3>📊 Analytics Dashboard</h3>
+          <p style="margin:0.75rem 0;color:var(--text-light)">Real-time analytics dashboard with live charts, user tracking, data filtering, and CSV export functionality.</p>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:1rem">
+            <span class="tag" style="margin:0">Chart.js</span>
+            <span class="tag" style="margin:0">Express</span>
+            <span class="tag" style="margin:0">MongoDB</span>
+          </div>
+        </div>
+        <div class="card" style="border-top:4px solid #0f766e">
+          <h3>🏥 Healthcare Portal</h3>
+          <p style="margin:0.75rem 0;color:var(--text-light)">Patient management system with appointment booking, medical records, doctor profiles, and secure data handling.</p>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:1rem">
+            <span class="tag" style="margin:0">PHP</span>
+            <span class="tag" style="margin:0">MySQL</span>
+            <span class="tag" style="margin:0">Bootstrap</span>
+          </div>
+        </div>
+        <div class="card" style="border-top:4px solid var(--accent)">
+          <h3>🎓 Learning Management System</h3>
+          <p style="margin:0.75rem 0;color:var(--text-light)">Full LMS with course creation, video streaming, quizzes, progress tracking, and certificate generation.</p>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:1rem">
+            <span class="tag" style="margin:0">React</span>
+            <span class="tag" style="margin:0">Node.js</span>
+            <span class="tag" style="margin:0">PostgreSQL</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Blog Modals -->
+  <div class="modal-overlay" id="blogModal1">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('blogModal1')">✕</button>
+      <h3>Building Responsive Layouts with CSS Grid</h3>
+      <p style="color:var(--text-light);margin-top:1rem;line-height:1.8">CSS Grid is one of the most powerful layout systems in CSS. Unlike Flexbox (which is one-dimensional), Grid works in two dimensions — rows AND columns simultaneously. Use <code>display: grid</code> and define <code>grid-template-columns: repeat(auto-fit, minmax(280px, 1fr))</code> for truly responsive layouts without media queries. Combined with <code>gap</code> for spacing, you can create complex layouts with remarkably little code. The key is to think of your layout as a grid of cells and assign items to those cells.</p>
+      <a href="/contact" class="btn btn-primary" style="margin-top:1.5rem">Get Help With Your Project</a>
+    </div>
+  </div>
+  <div class="modal-overlay" id="blogModal2">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('blogModal2')">✕</button>
+      <h3>Node.js Best Practices for Production</h3>
+      <p style="color:var(--text-light);margin-top:1rem;line-height:1.8">Key practices: 1) Always use environment variables (dotenv). 2) Implement proper error handling with try/catch and error middleware. 3) Use helmet.js for security headers. 4) Enable CORS with specific origins. 5) Validate all user inputs. 6) Use connection pooling for databases. 7) Implement rate limiting. 8) Log errors properly. 9) Use PM2 for process management. 10) Set up health check endpoints. Following these ensures your Node app is production-ready and resilient.</p>
+      <a href="/contact" class="btn btn-primary" style="margin-top:1.5rem">Get Help With Your Project</a>
+    </div>
+  </div>
+  <div class="modal-overlay" id="blogModal3"><div class="modal"><button class="modal-close" onclick="closeModal('blogModal3')">✕</button><h3>SQLite vs MySQL</h3><p style="color:var(--text-light);margin-top:1rem;line-height:1.8">SQLite is great for: small apps, prototypes, embedded systems, and apps with light traffic. Zero configuration, single file. MySQL is better for: high-traffic apps, multiple concurrent users, large datasets, and production applications requiring robustness. For this training project, SQLite (via better-sqlite3) is perfect — zero setup and runs everywhere.</p></div></div>
+  <div class="modal-overlay" id="blogModal4"><div class="modal"><button class="modal-close" onclick="closeModal('blogModal4')">✕</button><h3>Web Security Essentials</h3><p style="color:var(--text-light);margin-top:1rem;line-height:1.8">Always: hash passwords with bcrypt, validate and sanitize inputs, use HTTPS, set secure session cookies, protect against CSRF, use parameterized queries (no SQL injection), set CSP headers, implement rate limiting on auth endpoints, and keep dependencies updated. Never store passwords in plaintext or put sensitive data in URLs.</p></div></div>
+  <div class="modal-overlay" id="blogModal5"><div class="modal"><button class="modal-close" onclick="closeModal('blogModal5')">✕</button><h3>Deploying Node.js Apps Free</h3><p style="color:var(--text-light);margin-top:1rem;line-height:1.8">Top free Node.js hosting options: 1) Railway.app — easy GitHub integration, free tier available. 2) Render.com — auto-deploys from GitHub, great free tier. 3) Cyclic.sh — serverless Node.js, very easy. 4) Glitch.com — great for projects and demos. Push your code to GitHub, connect the platform, set environment variables, and you're live!</p></div></div>
+  <div class="modal-overlay" id="blogModal6"><div class="modal"><button class="modal-close" onclick="closeModal('blogModal6')">✕</button><h3>Mobile-First Design</h3><p style="color:var(--text-light);margin-top:1rem;line-height:1.8">Mobile-first means designing for the smallest screen first, then progressively enhancing for larger screens using min-width media queries. Benefits: faster mobile load times, better UX for mobile users (60%+ of web traffic), and forces you to focus on essential content. Start with base styles for mobile, then add complexity with @media (min-width: 768px) and above.</p></div></div>
+
+  <div id="footer"></div>
+  <script src="/js/main.js"></script>
+</body>
+</html>
